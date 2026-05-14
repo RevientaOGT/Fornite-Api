@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Prueba Api Fortnite</title>
+  <link rel="stylesheet" href="estilos.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body data-page="onboarding">
+
+<header class="header">
+  <div class="header-logo">
+    <img src="data:image/jpeg;base64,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" class="logo-img">
+    <span>Información y estadísticas de skins de Fortnite</span>
+  </div>
+</header>
+
+<div class="contenedor-app" id="vista-skins">
+  <h1>Información y estadísticas de skins de Fortnite</h1>
+  <div style="margin-top:20px; margin-bottom:20px;">
+    <button id="btn-estadisticas" class="btn btn-sec" style="width:100%;">Ver estadísticas</button>
+  </div>
+
+  <div class="card">
+    <h3>Buscar skin</h3>
+    <input id="skin-search" type="text" placeholder="Escribe el nombre de una skin..." class="skin-filter" style="width:100%; padding:10px; margin-top:10px;">
+  </div>
+
+  <div class="card" style="margin-top:20px;">
+    <h3>Precios disponibles</h3>
+    <div class="range-wrapper">
+      <div class="range-track"></div>
+      <input type="range" id="price-min" class="range-input" min="0" max="3" value="0" step="1">
+      <input type="range" id="price-max" class="range-input" min="0" max="3" value="3" step="1">
+    </div>
+    <div style="display:flex; justify-content:space-between; margin-top:10px;">
+      <span id="price-min-label">800 paVos</span>
+      <span id="price-max-label">2000 paVos</span>
+    </div>
+  </div>
+
+  <div style="margin-top:20px; display:flex; gap:10px;">
+    <button id="apply-filters" class="btn">Aplicar filtros</button>
+    <button id="reset-filters" class="btn btn-sec">Reiniciar filtros</button>
+  </div>
+
+  <div id="skin-filter-container" style="margin-top:20px;">
+    <select id="skin-filter" class="skin-filter">
+      <option value="all">Mostrar todo</option>
+      <option value="series">Serie</option>
+      <option value="rarity">Rareza</option>
+    </select>
+    <select id="skin-filter-value" class="skin-filter" style="display:none; margin-top:10px;"></select>
+  </div>
+
+  <div id="skins-filtradas"></div>
+
+  <h2 class="section-title default-skins">Series</h2>
+  <div class="skin-grid default-skins">
+    <div class="card skin-section"><h3>Serie Marvel</h3><div id="series-marvel" class="skin-slot"></div></div>
+    <div class="card skin-section"><h3>Serie de Idolos</h3><div id="series-icon" class="skin-slot"></div></div>
+    <div class="card skin-section"><h3>Serie Congelada</h3><div id="series-frozen" class="skin-slot"></div></div>
+    <div class="card skin-section"><h3>Serie Leyendas de Videojuegos</h3><div id="series-gaming" class="skin-slot"></div></div>
+    <div class="card skin-section"><h3>Serie DC</h3><div id="series-dc" class="skin-slot"></div></div>
+    <div class="card skin-section"><h3>Serie Star Wars</h3><div id="series-starwars" class="skin-slot"></div></div>
+    <div class="card skin-section"><h3>Serie de Lava</h3><div id="series-lava" class="skin-slot"></div></div>
+    <div class="card skin-section"><h3>Serie de Sombras</h3><div id="series-shadow" class="skin-slot"></div></div>
+    <div class="card skin-section"><h3>Serie Sorbete</h3><div id="series-slurp" class="skin-slot"></div></div>
+    <div class="card skin-section"><h3>Serie Oscura</h3><div id="series-dark" class="skin-slot"></div></div>
+  </div>
+
+  <h2 class="section-title default-skins">Rarezas</h2>
+  <div class="skin-grid default-skins">
+    <div class="card skin-section"><h3>Legendario</h3><div id="rarity-legendary" class="skin-slot"></div></div>
+    <div class="card skin-section"><h3>Épico</h3><div id="rarity-epic" class="skin-slot"></div></div>
+    <div class="card skin-section"><h3>Raro</h3><div id="rarity-rare" class="skin-slot"></div></div>
+    <div class="card skin-section"><h3>Poco común</h3><div id="rarity-uncommon" class="skin-slot"></div></div>
+  </div>
+</div>
+
+<div id="vista-estadisticas" style="display:none; padding:20px;">
+  <h1>Estadísticas de skins</h1>
+  <div class="card">
+    <h3>Podio de Skins</h3>
+    <select id="podio-filtro" class="skin-filter">
+      <option value="compradas">Mayor número de compras</option>
+      <option value="usadas">Mayor uso</option>
+      <option value="mejor">Mayor valoración</option>
+      <option value="peor">Menor valoración</option>
+      <option value="exclusivas">Mayor exclusividad</option>
+    </select>
+    <div id="podio-lista" style="margin-top:15px;"></div>
+  </div>
+
+  <div class="card">
+    <h3>Ordenar Skins</h3>
+    <select id="ordenar-filtro" class="skin-filter">
+      <option value="az">A-Z</option>
+      <option value="za">Z-A</option>
+      <option value="precio">Skins con precio</option>
+      <option value="populares">Mayor popularidad</option>
+      <option value="gratis">Skins gratis</option>
+    </select>
+    <div id="ordenar-lista" style="margin-top:15px;"></div>
+  </div>
+
+  <div class="card">
+    <h3>Rarezas y Series más utilizadas</h3>
+    <canvas id="grafica-rareza"></canvas>
+  </div>
+
+  <div class="card">
+    <h3>Skins creadas por año</h3>
+    <canvas id="grafica-anual"></canvas>
+  </div>
+
+  <div class="card">
+    <h3>Evolución de skins por año</h3>
+    <canvas id="grafica-lineas"></canvas>
+  </div>
+  <button id="volver-skins" class="btn btn-sec" style="margin-top:20px;">Volver</button>
+</div>
+
+<script src="skins.js"></script>
+<script src="estadisticas.js"></script>
+<script src="app.js"></script>
+
+</body>
+</html>

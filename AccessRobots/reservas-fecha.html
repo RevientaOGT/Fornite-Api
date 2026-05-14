@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Seleccionar fecha</title>
+<link rel="stylesheet" href="estilos.css">
+</head>
+
+<body data-page="reserva-fecha">
+
+<header class="header">
+  <div class="header-logo">
+    <img src="https://copilot.microsoft.com/th/id/BCO.b27033f3-b522-4a10-a2a0-7672a7baaa3c.png" class="logo-img">
+    <span>AccessRobot</span>
+  </div>
+  <nav class="menu">
+    <a href="home.html">Inicio</a>
+    <a href="perfil.html">Mi perfil</a>
+    <a href="#" onclick="cerrarSesion()">Cerrar sesión</a>
+  </nav>
+</header>
+
+<div class="contenedor-app">
+
+  <h1 class="titulo-pagina">Selecciona una fecha</h1>
+
+  <div class="card">
+    <label>Fecha*</label>
+    <input type="date" id="fecha_reserva">
+    <button class="btn" onclick="continuarReservaFecha()">Continuar</button>
+  </div>
+
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

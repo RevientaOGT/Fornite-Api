@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>AccessRobot - Reserva</title>
+  <link rel="stylesheet" href="estilos.css">
+  <style>
+    .msg { display:none; margin-top:10px; font-size:14px; opacity:0; transition:opacity .4s; }
+    .msg-error { color:#d60000; }
+    .msg-ok { color:#0a8a00; }
+  </style>
+</head>
+
+<body data-page="reserva-fecha-hora">
+
+<header class="header">
+  <div class="header-logo">
+    <img src="https://copilot.microsoft.com/th/id/BCO.b27033f3-b522-4a10-a2a0-7672a7baaa3c.png" class="logo-img">
+    <span>AccessRobot</span>
+  </div>
+</header>
+
+<div class="contenedor-app">
+  <h1>Selecciona fecha y hora</h1>
+  <div class="card">
+    <label>Fecha</label>
+    <input type="date" id="reserva_fecha" oninput="msg_error.style.display='none'">
+    <label>Hora</label>
+    <input type="time" id="reserva_hora" oninput="msg_error.style.display='none'">
+    <button class="btn" onclick="validarFechaHora()">Continuar</button>
+    <p id="msg_error" class="msg msg-error">Debes seleccionar fecha y hora.</p>
+    <p id="msg_ok" class="msg msg-ok">Guardado.</p>
+  </div>
+</div>
+
+<script src="app.js"></script>
+
+<script>
+bloquearFechasPasadas("reserva_fecha");
+bloquearHorasPasadas("reserva_fecha", "reserva_hora");
+
+function validarFechaHora() {
+  if (!reserva_fecha.value || !reserva_hora.value) {
+    mostrarMensaje("msg_error", "Debes seleccionar fecha y hora", "#d60000");
+    return;
+  }
+  continuarReservaFechaHora();
+}
+</script>
+
+</body>
+</html>

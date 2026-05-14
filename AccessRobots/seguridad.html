@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>AccessRobot - Actualizacion de contraseña</title>
+  <link rel="stylesheet" href="estilos.css">
+</head>
+
+<body data-page="seguridad">
+
+<header class="header">
+  <div class="header-logo">
+    <img src="https://copilot.microsoft.com/th/id/BCO.018fe048-ccae-477e-89c5-fa24f7865ba6.png" class="logo-img">
+    <span>AccessRobot</span>
+  </div>
+  <nav class="menu">
+    <a href="home.html">Inicio</a>
+    <a href="mis-reservas.html">Mis reservas</a>
+    <a href="perfil.html">Perfil</a>
+    <a href="index.html" onclick="cerrarSesion()">Cerrar sesión</a>
+  </nav>
+</header>
+
+<div class="contenedor-app">
+  <h1>Seguridad</h1>
+  <div class="card">
+    <p>Introduce una nueva contraseña.</p>
+    <label>Nueva contraseña</label>
+    <div class="password-wrapper">
+      <input type="password" id="seguridad_pass">
+      <span class="toggle-pass" onclick="togglePassword('seguridad_pass', this)">Ver</span>
+    </div>
+    <ul class="password-rules">
+      <li id="regla-longitud">Mínimo 8 caracteres</li>
+      <li id="regla-mayuscula">Una mayúscula</li>
+      <li id="regla-minuscula">Una minúscula</li>
+      <li id="regla-numero">Un número</li>
+      <li id="regla-especial">Un carácter especial</li>
+    </ul>
+    <button class="btn-sec" onclick="location.href='home.html'">Volver al inicio</button>
+    <button class="btn-sec" onclick="location.href='index.html'">Volver al login</button>
+  </div>
+</div>
+
+<script src="app.js"></script>
+
+<script>
+  activarValidacionPassword("seguridad_pass");
+</script>
+
+</body>
+</html>

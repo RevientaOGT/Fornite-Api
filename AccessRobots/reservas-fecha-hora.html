@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>AccessRobot - Reservas</title>
+  <link rel="stylesheet" href="estilos.css">
+</head>
+
+<body data-page="reservas-fecha-hora">
+
+<header class="header">
+  <div class="header-logo">
+    <img src="https://copilot.microsoft.com/th/id/BCO.018fe048-ccae-477e-89c5-fa24f7865ba6.png" class="logo-img">
+    <span>AccessRobot</span>
+  </div>
+  <nav class="menu">
+    <a href="terminos.html">Terminos</a>
+    <a href="home.html">Inicio</a>
+    <a href="perfil.html">Perfil</a>
+    <a href="seguridad.html">Seguridad</a>
+    <a href="index.html" onclick="cerrarSesion()">Cerrar sesión</a>
+  </nav>
+</header>
+
+<div class="contenedor-app">
+  <h1>Selecciona la fecha y hora de la reserva.</h1>
+  <div class="card">
+    <label>Fecha</label>
+    <input type="date" id="fecha" class="input">
+    <label>Hora</label>
+    <input type="time" id="hora" class="input">
+  </div>
+  <button class="btn" onclick="guardarFechaHora()">Continuar</button>
+</div>
+
+<script src="app.js"></script>
+
+</body>
+</html>

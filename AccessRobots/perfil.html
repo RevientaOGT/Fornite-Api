@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>AccessRobot - Perfil</title>
+  <link rel="stylesheet" href="estilos.css">
+</head>
+
+<body data-page="perfil" onload="cargarPerfil()">
+
+<header class="header">
+  <div class="header-logo">
+    <img src="https://copilot.microsoft.com/th/id/BCO.018fe048-ccae-477e-89c5-fa24f7865ba6.png" class="logo-img">
+    <span>AccessRobot</span>
+  </div>
+  <nav class="menu">
+    <a href="terminos.html">Terminos</a>
+    <a href="home.html">Inicio</a>
+    <a href="mis-reservas.html">Mis reservas</a>
+    <a href="seguridad.html">Seguridad</a>
+    <a href="#" onclick="cerrarSesion()">Cerrar sesión</a>
+  </nav>
+</header>
+
+<div class="contenedor-app">
+  <h1>Mi perfil</h1>
+  <div id="msg_ok" class="alerta" style="display:none;"></div>
+  <div class="card">
+    <label>Nombre</label>
+    <input id="perfil_nombre">
+    <label>Apellidos</label>
+    <input id="perfil_apellido1">
+    <label>Nombre de usuario</label>
+    <input id="perfil_alias">
+    <label>Correo</label>
+    <input id="perfil_email" disabled>
+    <button class="btn" onclick="confirmarGuardarPerfil()">Guardar cambios</button>
+    <button class="btn-sec" onclick="location.href='home.html'">Volver</button>
+  </div>
+</div>
+
+<script src="app.js"></script>
+
+</body>
+</html>

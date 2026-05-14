@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>AccessRobot - Reserva</title>
+  <link rel="stylesheet" href="estilos.css">
+
+  <style>
+    .seleccionado { background:#007bff; color:white; }
+
+    .alerta {
+      display:none;
+      background:#ffe5e5;
+      border:1px solid #ff9b9b;
+      padding:12px;
+      border-radius:8px;
+      margin-bottom:15px;
+      color:#b30000;
+      font-size:15px;
+      animation:fadeIn .3s ease;
+    }
+
+    @keyframes fadeIn {
+      from {opacity:0; transform:translateY(-5px);}
+      to {opacity:1; transform:translateY(0);}
+    }
+
+    .alerta p { margin:5px 0 0 0; }
+    
+    #noivernFly {
+      position: fixed;
+      width: 160px;
+      top: 100px;
+      left: 100px;
+      z-index: 9999;
+      pointer-events: none;
+    }
+  </style>
+</head>
+
+<body data-page="reserva-sitios">
+  <img id="noivernFly"
+       src="https://projectpokemon.org/images/normal-sprite/noivern.gif"
+       alt="Noivern volando">
+
+<header class="header">
+  <div class="header-logo">
+    <img src="https://copilot.microsoft.com/th/id/BCO.b27033f3-b522-4a10-a2a0-7672a7baaa3c.png" class="logo-img">
+    <span>AccessRobot</span>
+  </div>
+
+  <nav class="menu">
+    <a href="home.html">Inicio</a>
+    <a href="#" onclick="cerrarSesion()">Cerrar sesión</a>
+  </nav>
+</header>
+
+<div class="contenedor-app">
+
+  <div id="alerta" class="alerta">
+    <p id="alerta_texto"></p>
+  </div>
+
+  <h1>Selecciona recorridos</h1>
+  <p id="infoLugar"></p>
+
+  <div class="card">
+    <div id="listaSitios"></div>
+
+    <p><strong>Seleccionados:</strong></p>
+    <p id="recorridoTexto">Ninguno</p>
+
+    <button class="btn" onclick="validarRecorridos()">Continuar</button>
+    <button class="btn-sec" onclick="location.href='reservas-lugar.html'">Volver</button>
+  </div>
+</div>
+
+<script src="app.js"></script>
+
+<script>
+function mostrarAlerta(texto){
+  const a = document.getElementById("alerta");
+  const t = document.getElementById("alerta_texto");
+  t.textContent = texto;
+  a.style.display = "block";
+  setTimeout(() => a.style.display = "none", 4000);
+}
+
+const sitiosPorLugar = {
+  "Centro comercial": ["Supermercado", "Tiendas", "Restaurantes", "Aseos"],
+  "Hospital": ["Urgencias", "Consultas", "Habitciones", "Recepción"],
+  "Aeropuerto": ["Mostradores", "Control de seguridad", "Puertas de embarque", "Llegadas"],
+  "Estación de tren": ["Taquillas", "Andenes", "Información", "Aseos"]
+};
+
+const lugar = localStorage.getItem("reserva_lugar");
+infoLugar.textContent = "Lugar seleccionado: " + lugar;
+
+const lista = document.getElementById("listaSitios");
+let seleccionados = JSON.parse(localStorage.getItem("reserva_sitios") || "[]");
+
+function actualizarTexto() {
+  recorridoTexto.textContent = seleccionados.length ? seleccionados.join(", ") : "Ninguno";
+}
+
+sitiosPorLugar[lugar].forEach(sitio => {
+  const btn = document.createElement("button");
+  btn.textContent = sitio;
+  btn.className = "btn";
+
+  if (seleccionados.includes(sitio)) btn.classList.add("seleccionado");
+
+  btn.onclick = () => {
+    if (seleccionados.includes(sitio)) {
+      seleccionados = seleccionados.filter(s => s !== sitio);
+      btn.classList.remove("seleccionado");
+    } else {
+      if (seleccionados.length >= 3) {
+        mostrarAlerta("Máximo 3 recorridos");
+        return;
+      }
+      seleccionados.push(sitio);
+      btn.classList.add("seleccionado");
+    }
+
+    localStorage.setItem("reserva_sitios", JSON.stringify(seleccionados));
+    actualizarTexto();
+  };
+
+  lista.appendChild(btn);
+});
+
+actualizarTexto();
+
+function validarRecorridos() {
+  if (seleccionados.length === 0) {
+    mostrarAlerta("Debes seleccionar al menos un recorrido");
+    return;
+  }
+
+  mostrarAlerta("Recorridos guardados");
+
+  setTimeout(() => {
+    confirmarRecorrido();
+  }, 1000);
+}
+</script>
+
+<script>
+const noivern = document.getElementById("noivernFly");
+
+let x = 100;
+let y = 100;
+
+let velX = (Math.random() * 3 + 1) * (Math.random() < 0.5 ? -1 : 1);
+let velY = (Math.random() * 3 + 1) * (Math.random() < 0.5 ? -1 : 1);
+
+function mover() {
+  const maxW = window.innerWidth - 180;
+  const maxH = window.innerHeight - 180;
+
+  x += velX;
+  y += velY;
+
+  if (x <= 0 || x >= maxW) velX *= -1;
+  if (y <= 0 || y >= maxH) velY *= -1;
+
+  if (velX > 0) {
+    noivern.style.transform = "scaleX(1)";
+  } else {
+    noivern.style.transform = "scaleX(-1)";
+  }
+
+  noivern.style.left = x + "px";
+  noivern.style.top  = y + "px";
+
+  requestAnimationFrame(mover);
+}
+
+mover();
+</script>
+
+</body>
+</html>

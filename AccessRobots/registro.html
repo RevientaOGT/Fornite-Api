@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>AccessRobot - Registro</title>
+  <link rel="stylesheet" href="estilos.css">
+</head>
+
+<body data-page="registro">
+
+<header class="header">
+  <div class="header-logo">
+    <img src="https://copilot.microsoft.com/th/id/BCO.018fe048-ccae-477e-89c5-fa24f7865ba6.png" class="logo-img">
+    <span>AccessRobot</span>
+  </div>
+</header>
+
+<div class="contenedor-app">
+  <h1>Crear cuenta</h1>
+  <div class="card">
+    <label>Correo electrónico</label>
+    <input type="email" id="registro-email">
+    <label>Contraseña</label>
+    <div class="password-wrapper">
+      <input type="password" id="registro-password">
+      <span class="toggle-pass" onclick="togglePassword('registro-password', this)">Ver</span>
+    </div>
+    <ul class="password-rules">
+      <li id="regla-longitud">·Mínimo 8 caracteres</li>
+      <li id="regla-mayuscula">·Una mayúscula</li>
+      <li id="regla-minuscula">·Una minúscula</li>
+      <li id="regla-numero">·Un número</li>
+      <li id="regla-especial">·Un carácter especial</li>
+    </ul>
+    <button class="btn" onclick="registrarUsuario()">Continuar</button>
+    <button class="btn-sec" onclick="location.href='index.html'">Volver</button>
+  </div>
+</div>
+
+<script src="app.js"></script>
+
+</body>
+</html>

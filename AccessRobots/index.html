@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>AccessRobot - Login</title>
+  <link rel="stylesheet" href="estilos.css">
+</head>
+
+<body data-page="login">
+
+<header class="header">
+  <div class="header-logo">
+    <img src="https://copilot.microsoft.com/th/id/BCO.018fe048-ccae-477e-89c5-fa24f7865ba6.png" class="logo-img">
+    <span>AccessRobot</span>
+  </div>
+</header>
+
+<div class="contenedor-app">
+  <div id="alerta" class="alerta">
+    <p id="alerta_texto"></p>
+  </div>
+  <h1>Iniciar sesión</h1>
+  <div class="card">
+    <label>Correo electrónico</label>
+    <input type="email" id="login-email">
+    <label>Contraseña</label>
+    <div class="password-wrapper">
+      <input type="password" id="password">
+      <span class="toggle-pass" onclick="togglePassword('password', this)">Ver</span>
+  </div>
+    <button class="btn" onclick="iniciarSesion()">Entrar</button>
+    <button class="btn-sec" onclick="location.href='registro.html'">Registrarse</button>
+    <button class="btn-sec" onclick="location.href='onboarding.html'">Volver al Onboarding</button>
+  </div>
+</div>
+
+<script src="app.js"></script>
+
+</body>
+</html>

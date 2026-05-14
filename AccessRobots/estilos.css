@@ -1,0 +1,277 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+body {
+  background: #f2f6ff;
+  color: #0a0a0a;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  padding: 12px 16px;
+  background: #523FCF;
+  color: white;
+}
+
+.menu {
+  margin-left: auto;
+  display: flex;
+  gap: 20px;
+}
+
+.menu a {
+  color: white;
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.menu a:hover {
+  text-decoration: underline;
+}
+
+.header-logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.logo-img {
+  width: 32px;
+  height: 32px;
+}
+
+.header-logo span {
+  font-weight: 600;
+  font-size: 18px;
+}
+
+.contenedor-app {
+  max-width: 420px;
+  margin: 20px auto;
+  padding: 0 16px 32px;
+}
+
+h1 {
+  font-size: 22px;
+  margin-bottom: 16px;
+  color: #0a0a0a;
+}
+
+.card {
+  background: white;
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 16px;
+  border: 1px solid #d1d5db;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+}
+
+label {
+  display: block;
+  font-size: 14px;
+  margin-bottom: 4px;
+  color: #1f2937;
+}
+
+input,
+select {
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid #9ca3af;
+  background: #f9fafb;
+  color: #111827;
+  font-size: 14px;
+}
+
+input:focus,
+select:focus {
+  outline: 2px solid #523FCF;
+  border-color: #523FCF;
+}
+
+.btn,
+.btn-sec {
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 999px;
+  border: none;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 8px;
+}
+
+.btn {
+  background: #523FCF;
+  color: white;
+}
+
+.btn:hover {
+  background: #523FCF;
+}
+
+.btn-sec {
+  background: transparent;
+  color: #523FCF;
+  border: 1px solid #523FCF;
+}
+
+.btn-sec:hover {
+  background: #e0e7ff;
+}
+
+.sitio-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 0;
+  font-size: 14px;
+  color: #111827;
+}
+
+.sitio-item input {
+  width: auto;
+}
+
+.skin-card {
+  background: white;
+  border-radius: 14px;
+  padding: 14px;
+  margin-bottom: 16px;
+  border: 1px solid #d1d5db;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+}
+
+.skin-row {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+
+.skin-box {
+  width: 90px;
+  height: 90px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.skin-icon {
+  width: 80px;
+  height: auto;
+}
+
+.skin-info {
+  flex: 1;
+}
+
+.skin-title {
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.skin-info-item {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  margin-top: 4px;
+}
+
+.password-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.password-wrapper input {
+  width: 100%;
+  padding-right: 40px;
+}
+
+.toggle-pass {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  font-size: 14px;
+  cursor: pointer;
+  color: #523FCF;
+  font-weight: 600;
+}
+
+.password-rules {
+  list-style: none;
+  padding: 0;
+  margin-top: 10px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.password-rules li {
+  transition: color 0.2s ease;
+  color: red;
+}
+
+.password-rules li.ok {
+  color: limegreen;
+}
+
+.skin-filter {
+  width: 100%;
+  padding: 10px;
+  background: #0f172a;
+  color: #fff;
+  border: 1px solid #374151;
+  border-radius: 8px;
+  margin-bottom: 10px;
+}
+
+.range-wrapper {
+  position: relative;
+  width: 100%;
+  height: 40px;
+}
+
+.range-track {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  height: 6px;
+  width: 100%;
+  background: #523FCF;
+  border-radius: 3px;
+  z-index: 1;
+}
+
+.range-input {
+  position: absolute;
+  width: 100%;
+  height: 40px;
+  background: transparent;
+  pointer-events: none;
+  -webkit-appearance: none;
+  appearance: none;
+  z-index: 2;
+}
+
+.range-input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 22px;
+  width: 22px;
+  background: #523FCF;
+  border-radius: 50%;
+  cursor: pointer;
+  pointer-events: all;
+}
